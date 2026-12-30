@@ -39,6 +39,7 @@ class MotifsResource extends Resource implements HasUriTemplate
             'name' => $motif->name,
             'type' => $motif->type->value,
             'description' => $motif->description,
+            'content' => $motif->content,
             'lifecycle_state' => $motif->lifecycle_state->value,
             'version' => $motif->version,
             'appearances' => $motif->appearances->map(fn (MotifAppearance $appearance) => [
