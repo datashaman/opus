@@ -4,8 +4,10 @@ use App\Enums\ProvenanceAction;
 use App\Enums\ProvenanceSource;
 use App\Mcp\Resources\ConstraintsResource;
 use App\Mcp\Resources\MotifsResource;
+use App\Mcp\Resources\ProjectsResource;
 use App\Mcp\Resources\ProvenanceResource;
 use App\Mcp\Resources\SectionsResource;
+use App\Mcp\Resources\SummaryResource;
 use App\Mcp\Servers\CompositionServer;
 use App\Models\GraphConstraint;
 use App\Models\MotifAppearance;
@@ -69,4 +71,30 @@ test('provenance resource returns the change history for an entity', function ()
     $response->assertOk()
         ->assertSee($record->id)
         ->assertSee('Composer');
+});
+
+test('summary resource returns project properties and graph counts', function () {
+    $project = Project::factory()->create(['name' => 'Iris', 'properties' => ['tempo' => 54]]);
+    Section::factory()->for($project)->count(2)->create();
+
+    $response = CompositionServer::resource(SummaryResource::class, ['projectId' => $project->id]);
+
+    $response->assertOk()
+        ->assertSee('Iris')
+        ->assertSee('"tempo": 54')
+        ->assertSee('"sections": 2');
+});
+
+test('summary resource reports a missing project', function () {
+    CompositionServer::resource(SummaryResource::class, ['projectId' => '01JUNKNOWNPROJECT0000000000'])
+        ->assertHasErrors();
+});
+
+test('projects resource lists every project', function () {
+    $projects = Project::factory()->count(2)->create();
+
+    CompositionServer::resource(ProjectsResource::class)
+        ->assertOk()
+        ->assertSee($projects[0]->id)
+        ->assertSee($projects[1]->name);
 });

@@ -20,12 +20,13 @@ use Illuminate\Support\Carbon;
  * @property string $name
  * @property MotifType $type
  * @property string|null $description
+ * @property array<string, mixed>|null $content
  * @property LifecycleState $lifecycle_state
  * @property int $version
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['project_id', 'name', 'type', 'description', 'lifecycle_state', 'version'])]
+#[Fillable(['project_id', 'name', 'type', 'description', 'content', 'lifecycle_state', 'version'])]
 class Motif extends Model
 {
     /** @use HasFactory<MotifFactory> */
@@ -41,6 +42,7 @@ class Motif extends Model
         return [
             'type' => MotifType::class,
             'lifecycle_state' => LifecycleState::class,
+            'content' => 'array',
         ];
     }
 

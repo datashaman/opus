@@ -15,11 +15,12 @@ use Illuminate\Support\Carbon;
  * @property string $id
  * @property string $name
  * @property string|null $description
+ * @property array<string, mixed>|null $properties
  * @property LifecycleState $lifecycle_state
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'description', 'lifecycle_state'])]
+#[Fillable(['name', 'description', 'properties', 'lifecycle_state'])]
 class Project extends Model
 {
     /** @use HasFactory<ProjectFactory> */
@@ -34,6 +35,7 @@ class Project extends Model
     {
         return [
             'lifecycle_state' => LifecycleState::class,
+            'properties' => 'array',
         ];
     }
 

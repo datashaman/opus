@@ -23,12 +23,13 @@ use Illuminate\Support\Carbon;
  * @property int $start_bar
  * @property int $end_bar
  * @property int $position
+ * @property array<string, mixed>|null $properties
  * @property LifecycleState $lifecycle_state
  * @property int $version
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['project_id', 'parent_section_id', 'name', 'narrative_role', 'start_bar', 'end_bar', 'position', 'lifecycle_state', 'version'])]
+#[Fillable(['project_id', 'parent_section_id', 'name', 'narrative_role', 'start_bar', 'end_bar', 'position', 'properties', 'lifecycle_state', 'version'])]
 class Section extends Model
 {
     /** @use HasFactory<SectionFactory> */
@@ -44,6 +45,7 @@ class Section extends Model
         return [
             'narrative_role' => NarrativeRole::class,
             'lifecycle_state' => LifecycleState::class,
+            'properties' => 'array',
         ];
     }
 

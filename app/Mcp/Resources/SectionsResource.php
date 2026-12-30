@@ -40,6 +40,7 @@ class SectionsResource extends Resource implements HasUriTemplate
             'start_bar' => $section->start_bar,
             'end_bar' => $section->end_bar,
             'position' => $section->position,
+            'properties' => $section->properties,
             'lifecycle_state' => $section->lifecycle_state->value,
             'version' => $section->version,
         ])->all(), JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
